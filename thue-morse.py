@@ -5,10 +5,7 @@ import functools
 from itertools import count
 
 
-
-
-
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def binomial_coeff(n, k):
 
     if n < 0:
@@ -27,6 +24,7 @@ def binomial_coeff(n, k):
 def turns(player_count):
     # first n turns are always just the the players in standard order
     sequence = [turn for turn in range(player_count)]
+    # Output all the items in sequence
     yield from sequence
     # setting up state to where it would be after first n turns plus some house keeping
     players = [[1, 0] for _ in range(player_count)]
@@ -67,3 +65,15 @@ def turns(player_count):
         yield turn  # return the turn,
         sequence.append(turn)  # store it for future reference, and
         column, sign = 0, 1  # reset the column and sign
+
+def main():
+    max_turns = 10
+    current_num_turns = 0
+    thue_morse = turns(2)
+    while current_num_turns < max_turns:
+        print(next(thue_morse))
+        current_num_turns += 1
+
+
+if __name__ == "__main__":
+    main()

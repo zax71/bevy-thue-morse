@@ -17,7 +17,7 @@ use crate::plugins::{
 };
 
 mod plugins;
-
+mod thue_morse;
 fn main() {
     App::new()
         .add_plugins((DefaultPlugins, PositionPlugin, BallPlugin))
